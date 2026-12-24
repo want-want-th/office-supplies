@@ -3,41 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>แบบฟอร์มขอซื้ออุปกรณ์สำนักงาน - Want Want Thailand</title>
+    <title>🎄 แบบฟอร์มขอซื้ออุปกรณ์สำนักงาน - Want Want Thailand</title>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
-        :root { --primary: #c8102e; --primary-hover: #9b0b21; --bg-color: #f8f9fa; --text: #212529; --border: #dee2e6; }
+        /* 🎨 ปรับโทนสีทั้งหมดได้ที่ตรงนี้ */
+        :root { 
+            --primary: #c8102e;       /* แดงคริสต์มาส & Want Want */
+            --primary-hover: #9b0b21; 
+            --xmas-green: #165b33;    /* เขียวต้นสน */
+            --xmas-gold: #d4af37;     /* ทองปีใหม่ */
+            --text: #212529; 
+            --border: #dee2e6; 
+        }
+
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Sarabun', sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text); padding: 20px; min-height: 100vh; }
-        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
-        .header { text-align: center; margin-bottom: 25px; border-bottom: 2px solid var(--primary); padding-bottom: 15px; }
+
+        body { 
+            background: linear-gradient(135deg, #165b33 0%, #0f3d22 45%, #8b0000 100%);
+            background-attachment: fixed;
+            color: var(--text); 
+            padding: 30px 15px; 
+            min-height: 100vh; 
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* เอฟเฟกต์หิมะตก */
+        .snowflakes {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .snowflake {
+            position: absolute; top: -10%; color: rgba(255, 255, 255, 0.85);
+            user-select: none; animation: fall linear infinite;
+            text-shadow: 0 0 6px rgba(255,255,255,0.6);
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.95; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.15; }
+        }
+
+        .container { 
+            max-width: 800px; margin: 0 auto; background: rgba(255, 255, 255, 0.96); 
+            padding: 30px; border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35); 
+            border: 3px solid var(--xmas-gold);
+            position: relative; z-index: 1;
+        }
+
+        .festive-banner {
+            background: linear-gradient(90deg, var(--primary), var(--xmas-green), var(--primary));
+            color: #fff; text-align: center; padding: 10px 15px;
+            border-radius: 10px; margin-bottom: 20px; font-weight: 600; font-size: 15px;
+            letter-spacing: 0.3px; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+            border: 1px solid rgba(212, 175, 55, 0.6);
+        }
+
+        .header { 
+            text-align: center; margin-bottom: 25px; 
+            border-bottom: 2px dashed var(--xmas-gold); padding-bottom: 15px; 
+        }
         .logo { max-width: 140px; height: auto; margin-bottom: 8px; }
         .header h1 { color: var(--primary); font-size: 24px; margin-top: 5px; }
         .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: 600; }
-        input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 15px; }
-        .item-card { background: #fdfdfd; border: 1px solid #e0e0e0; padding: 15px; border-radius: 8px; margin-bottom: 12px; position: relative; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: var(--xmas-green); }
+        input, select, textarea { 
+            width: 100%; padding: 10px; border: 1px solid var(--border); 
+            border-radius: 6px; font-size: 15px; transition: border-color 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--xmas-green);
+            box-shadow: 0 0 0 2px rgba(22, 91, 51, 0.15);
+        }
+        .item-card { 
+            background: #fffdf9; border: 1px solid #e6dec8; 
+            border-left: 4px solid var(--xmas-green);
+            padding: 15px; border-radius: 8px; margin-bottom: 12px; position: relative; 
+        }
         .item-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 8px; }
         .item-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .btn { padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; }
-        .btn-primary { background: var(--primary); color: #fff; width: 100%; font-size: 16px; margin-top: 15px; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-add { background: #e9ecef; color: var(--text); width: 100%; }
+        .btn-primary { 
+            background: linear-gradient(90deg, var(--primary), #a30b24); 
+            color: #fff; width: 100%; font-size: 16px; margin-top: 15px; 
+            border: 1px solid var(--xmas-gold);
+        }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+        .btn-add { 
+            background: #eaf4ee; color: var(--xmas-green); width: 100%; 
+            border: 1px dashed var(--xmas-green);
+        }
+        .btn-add:hover { background: #d6eadf; }
         .btn-remove { background: #dc3545; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 12px; position: absolute; top: 10px; right: 10px; }
-        .alert { padding: 12px; border-radius: 6px; margin-bottom: 15px; display: none; }
+        .alert { padding: 12px; border-radius: 6px; margin-bottom: 15px; display: none; text-align: center; font-weight: 600; }
         .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .footer-wish {
+            text-align: center; margin-top: 20px; font-size: 13px; color: var(--xmas-green); font-weight: 600;
+        }
     </style>
 </head>
 <body>
 
+<div class="snowflakes" id="snowContainer"></div>
+
 <div class="container">
+    <div class="festive-banner">
+        🎄✨ Merry Christmas & Happy New Year 2027! ขอให้ทุกคนมีความสุข สุขภาพแข็งแรง ตลอดปีใหม่นะครับ ✨🎁
+    </div>
+
     <div class="header">
         <img src="logo.png" alt="Want Want Logo" class="logo">
-        <h1>แบบฟอร์มขอซื้ออุปกรณ์สำนักงาน</h1>
+        <h1>🎅 แบบฟอร์มขอซื้ออุปกรณ์สำนักงาน</h1>
         <p style="color: #6c757d;">บริษัท วอนท์ วอนท์ (ประเทศไทย) จำกัด</p>
     </div>
 
-    <div id="alertMsg" class="alert alert-success">บันทึกรายการขอซื้ออุปกรณ์สำนักงานเรียบร้อยแล้ว!</div>
+    <div id="alertMsg" class="alert alert-success">🎁 บันทึกรายการขอซื้อเรียบร้อยแล้ว! สุขสันต์วันคริสต์มาสและสวัสดีปีใหม่ครับ ✨</div>
 
     <form id="requisitionForm">
         <div class="form-group">
@@ -96,13 +176,39 @@
             <textarea id="remark" rows="2" placeholder="เช่น ด่วนมาก / ใช้สำหรับจัดงานสัมมนา"></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary" id="submitBtn">ส่งรายการขอซื้ออุปกรณ์สำนักงาน</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">🎁 ส่งรายการขอซื้ออุปกรณ์สำนักงาน</button>
     </form>
+
+    <div class="footer-wish">
+        ❄️ Wishing you warmth, joy, and a prosperous 2027! ❄️
+    </div>
 </div>
 
 <script>
     // 🛑 นำ Web App URL ที่ได้จาก Google Apps Script มาวางแทนที่บรรทัดนี้
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEKqIMG_GeWwhRza27LgYnwkALPX7xdTBczzcuTzCds4_oeFRxVmmMlyNW1uEp5Os9/exec";
+
+    // สร้างเกล็ดหิมะ
+    (function createSnow() {
+        const container = document.getElementById('snowContainer');
+        const symbols = ['❄', '❅', '❆', '✨'];
+        const flakeCount = 35;
+        const minSize = 12;
+        const maxSize = 28;
+        const minSpeed = 5;
+        const maxSpeed = 12;
+
+        for (let i = 0; i < flakeCount; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.fontSize = (Math.random() * (maxSize - minSize) + minSize) + 'px';
+            flake.style.animationDuration = (Math.random() * (maxSpeed - minSpeed) + minSpeed) + 's';
+            flake.style.animationDelay = (Math.random() * 5) + 's';
+            container.appendChild(flake);
+        }
+    })();
 
     function addItem() {
         const container = document.getElementById('itemsContainer');
@@ -147,7 +253,7 @@
         
         const submitBtn = document.getElementById('submitBtn');
         submitBtn.disabled = true;
-        submitBtn.innerText = "กำลังบันทึกข้อมูล...";
+        submitBtn.innerText = "🎄 กำลังบันทึกข้อมูล...";
 
         const items = [];
         document.querySelectorAll('.item-card').forEach(card => {
@@ -176,12 +282,12 @@
             document.getElementById('alertMsg').style.display = 'block';
             document.getElementById('requisitionForm').reset();
             submitBtn.disabled = false;
-            submitBtn.innerText = "ส่งรายการขอซื้ออุปกรณ์สำนักงาน";
-            setTimeout(() => { document.getElementById('alertMsg').style.display = 'none'; }, 4000);
+            submitBtn.innerText = "🎁 ส่งรายการขอซื้ออุปกรณ์สำนักงาน";
+            setTimeout(() => { document.getElementById('alertMsg').style.display = 'none'; }, 5000);
         }).catch(err => {
             alert('เกิดข้อผิดพลาดในการส่งข้อมูล');
             submitBtn.disabled = false;
-            submitBtn.innerText = "ส่งรายการขอซื้ออุปกรณ์สำนักงาน";
+            submitBtn.innerText = "🎁 ส่งรายการขอซื้ออุปกรณ์สำนักงาน";
         });
     });
 </script>
