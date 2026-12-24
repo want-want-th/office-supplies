@@ -291,5 +291,68 @@
         });
     });
 </script>
+    <!-- เอฟเฟกต์พลุปีใหม่ (ไม่บังการคลิก) -->
+<canvas id="fireworksCanvas" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9998;"></canvas>
+<script>
+(function() {
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const colors = ['#ff4d4d', '#ffd700', '#00e676', '#40c4ff', '#ff80ab', '#ffffff'];
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function createFirework() {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * (canvas.height * 0.5); // ให้แตกช่วงครึ่งบนของจอ
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const count = 28; // จำนวนสะเก็ดต่อ 1 ลูก (กำลังสวย ไม่หนักเครื่อง)
+        for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 / count) * i;
+            const speed = Math.random() * 3 + 1.5;
+            particles.push({
+                x: x, y: y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                alpha: 1,
+                color: color,
+                radius: Math.random() * 2 + 1
+            });
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.04; // แรงโน้มถ่วง
+            p.alpha -= 0.018; // ค่อยๆ จางหาย
+            if (p.alpha <= 0) {
+                particles.splice(i, 1);
+                continue;
+            }
+            ctx.globalAlpha = p.alpha;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+    }
+
+    // ยิงพลุทุกๆ 1.8 วินาที
+    setInterval(createFirework, 1800);
+    createFirework();
+    animate();
+})();
+</script>
 </body>
 </html>
